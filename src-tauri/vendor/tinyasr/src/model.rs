@@ -1185,6 +1185,7 @@ pub struct Model {
 pub struct LangInfo {
     pub code: String,
     /// `code` NUL-terminated (the C API hands it out).
+    #[cfg_attr(not(feature = "c-api"), allow(dead_code))]
     pub code0: String,
     /// The full stop a sentence gets when the model wrote none.
     pub full_stop: char,

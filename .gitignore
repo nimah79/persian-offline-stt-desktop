@@ -5,8 +5,10 @@
 *.tsbuildinfo
 
 # Rust / Tauri build output and generated schemas
+target/
 /src-tauri/target/
 /src-tauri/gen/
+/src-tauri/vendor/**/Cargo.lock
 
 # ffmpeg staged into the bundle by scripts/stage-ffmpeg.mjs
 /src-tauri/resources/ffmpeg*

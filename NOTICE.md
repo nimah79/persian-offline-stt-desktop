@@ -15,6 +15,9 @@ speech recognition library for Zipformer2 TZF models, vendored under
 - tinyasr and the models distributed by its authors: **GNU GPL v3.0 or later**.
 - Because Ava links tinyasr, the application source is released under
   **GPL-3.0-or-later**. See `LICENSE`.
+- Local patch: `LangInfo::code0` is annotated with
+  `#[cfg_attr(not(feature = "c-api"), allow(dead_code))]` because the field is
+  only read by the C API, which Ava does not enable. Behavior is unchanged.
 
 ## Telegram model packs
 
