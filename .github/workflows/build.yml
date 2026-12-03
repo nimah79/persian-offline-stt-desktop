@@ -49,7 +49,7 @@ jobs:
         include:
           - label: macOS arm64
             suffix: macos-arm64
-            os: macos-15
+            os: macos-15-intel
             arch: arm64
             target: aarch64-apple-darwin
             bundles: app,dmg
@@ -115,6 +115,16 @@ jobs:
 
       - name: Build frontend
         run: npm run build
+
+      - name: Stage ffmpeg (macOS arm64 cross-build)
+        if: matrix.suffix == 'macos-arm64'
+        shell: bash
+        run: |
+          curl -fsSL -o /tmp/ffmpeg-arm64.gz \
+            "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64.gz"
+          gunzip -c /tmp/ffmpeg-arm64.gz > /tmp/ffmpeg-arm64
+          chmod +x /tmp/ffmpeg-arm64
+          echo "PERSIAN_STT_FFMPEG_PATH=/tmp/ffmpeg-arm64" >> "$GITHUB_ENV"
 
       - name: Stage ffmpeg (Windows arm64)
         if: matrix.suffix == 'windows-arm64'

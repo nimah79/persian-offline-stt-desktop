@@ -1,11 +1,37 @@
-node_modules
-dist
-src-tauri/target
-src-tauri/gen
-src-tauri/resources/ffmpeg
-src-tauri/resources/ffmpeg.exe
-.DS_Store
+# Dependencies and frontend build output
+/node_modules/
+/dist/
+/.vite/
+*.tsbuildinfo
+
+# Rust / Tauri build output and generated schemas
+/src-tauri/target/
+/src-tauri/gen/
+
+# ffmpeg staged into the bundle by scripts/stage-ffmpeg.mjs
+/src-tauri/resources/ffmpeg*
+/src-tauri/resources/ffprobe*
+
+# CI downloads and packaged artifacts created at the repository root
+/ffmpeg/
+/ffmpeg.zip
+/Ava_*.app.zip
+
+# Speech models are downloaded/imported at runtime; never commit them
+*.tzf
+*.tzf.gz
+*.onnx
+tinylid.bin
+
+# Logs and local environment
 *.log
 .env
-.env.local
-.vite
+.env.*
+!.env.example
+
+# OS and editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

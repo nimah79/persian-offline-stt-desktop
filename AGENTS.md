@@ -296,9 +296,13 @@ the system ffmpeg. Universal macOS builds skip staging unless
     amd64/arm64; uploads artifacts.
   - `release` — on `v*` tags, downloads all artifacts and publishes a GitHub
     Release.
-  - arm64 jobs use GitHub's `ubuntu-24.04-arm` / `windows-11-arm` runners; macOS
-    builds run natively on `macos-15` (arm64) and `macos-15-intel`. Keep runner
-    labels and `PERSIAN_STT_TARGET_ARCH` aligned with the matrix.
+  - Linux/Windows arm64 use `ubuntu-24.04-arm` / `windows-11-arm`. macOS builds
+    both run on `macos-15-intel`; arm64 is cross-compiled to
+    `aarch64-apple-darwin` because native arm64 macOS runners can queue for a
+    long time. Keep runner labels and `PERSIAN_STT_TARGET_ARCH` aligned with the
+    matrix.
+  - macOS arm64 cross-builds stage `ffmpeg-static`'s darwin-arm64 binary via
+    `PERSIAN_STT_FFMPEG_PATH`, since the Intel host's `ffmpeg-static` is x64.
   - Windows arm64 has no `ffmpeg-static` binary; CI downloads BtbN's winarm64
     ffmpeg and sets `PERSIAN_STT_FFMPEG_PATH` before `tauri build`.
 

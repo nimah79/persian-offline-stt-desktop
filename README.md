@@ -345,7 +345,7 @@ The GitHub Actions workflow builds **six** bundles:
 
 | OS | Architecture | Runner | Artifacts |
 |---|---|---|---|
-| macOS | arm64 | `macos-15` | `.app.zip`, `.dmg` |
+| macOS | arm64 | `macos-15-intel` (cross-built) | `.app.zip`, `.dmg` |
 | macOS | amd64 | `macos-15-intel` | `.app.zip`, `.dmg` |
 | Linux | amd64 | `ubuntu-22.04` | `.AppImage`, `.deb` |
 | Linux | arm64 | `ubuntu-24.04-arm` | `.AppImage`, `.deb` |
@@ -366,9 +366,13 @@ The release job downloads all six artifacts and attaches the installers,
 
 Notes for maintainers:
 
-- The arm64 jobs use GitHub-hosted arm64 runners. If your repository/plan cannot
-  use `ubuntu-24.04-arm` or `windows-11-arm`, point those matrix rows at
-  self-hosted arm64 runners (or remove them) — the build commands are unchanged.
+- Linux/Windows arm64 use GitHub's `ubuntu-24.04-arm` / `windows-11-arm`
+  runners. macOS arm64 is **cross-built on an Intel `macos-15-intel` runner**:
+  native arm64 macOS runners frequently sit in the hosted-runner queue, while
+  Apple's toolchain and Rust cross-compile to `aarch64-apple-darwin` reliably.
+  The workflow downloads the arm64 static ffmpeg and passes it as
+  `PERSIAN_STT_FFMPEG_PATH`. If you prefer native arm64 builds, change the
+  `macos-arm64` matrix row back to `macos-15` and drop that staging step.
 - Builds are unsigned by default. Add your Apple Developer ID / notarization and
   Windows Authenticode secrets to the workflow environment for distributable
   installers.
