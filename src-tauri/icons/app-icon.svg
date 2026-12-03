@@ -1,0 +1,45 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="900" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#151a26"/>
+      <stop offset="0.55" stop-color="#0c0f17"/>
+      <stop offset="1" stop-color="#090b10"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(250 220) rotate(52) scale(560)">
+      <stop stop-color="#f7bd5b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f7bd5b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(790 830) rotate(-135) scale(520)">
+      <stop stop-color="#37d6c0" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#37d6c0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="270" y1="330" x2="780" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd489"/>
+      <stop offset="0.45" stop-color="#f6ae4a"/>
+      <stop offset="1" stop-color="#4ee0c8"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="180" y1="160" x2="860" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd489" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#4ee0c8" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.96 0 0 0 0 0.68 0 0 0 0 0.3 0 0 0 0.5 0"/>
+      <feBlend in="SourceGraphic" mode="normal"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="232" fill="url(#glowA)"/>
+  <rect width="1024" height="1024" rx="232" fill="url(#glowB)"/>
+  <rect x="52" y="52" width="920" height="920" rx="196" stroke="url(#ring)" stroke-opacity="0.22" stroke-width="3"/>
+  <path d="M300 318 C300 262 346 216 402 216 H622 C678 216 724 262 724 318 V584 C724 640 678 686 622 686 H482 L354 790 C338 802 316 791 316 770 V662 C304 650 300 634 300 618 V318 Z" fill="#0e121b" stroke="url(#ring)" stroke-width="12" stroke-linejoin="round"/>
+  <g filter="url(#shadow)">
+    <rect x="366" y="404" width="34" height="96" rx="17" fill="url(#wave)"/>
+    <rect x="424" y="362" width="34" height="180" rx="17" fill="url(#wave)"/>
+    <rect x="482" y="322" width="34" height="260" rx="17" fill="url(#wave)"/>
+    <rect x="540" y="378" width="34" height="148" rx="17" fill="url(#wave)"/>
+    <rect x="598" y="414" width="34" height="76" rx="17" fill="url(#wave)"/>
+  </g>
+  <circle cx="742" cy="742" r="14" fill="#4ee0c8" opacity="0.8"/>
+  <circle cx="286" cy="742" r="8" fill="#f6ae4a" opacity="0.7"/>
+</svg>

@@ -1,0 +1,42 @@
+{
+  "name": "ava-persian-stt",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cross-platform, offline Persian speech-to-text desktop app (macOS, Windows, Linux) running Telegram's exact fa.tzf STT weights natively.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "build:macos": "tauri build --bundles app,dmg",
+    "build:macos:universal": "PERSIAN_STT_UNIVERSAL=1 tauri build --target universal-apple-darwin --bundles app,dmg",
+    "build:linux": "tauri build --bundles appimage,deb",
+    "build:windows": "tauri build --bundles nsis,msi",
+    "stage:ffmpeg": "node scripts/stage-ffmpeg.mjs",
+    "check": "tsc --noEmit && cargo check --manifest-path src-tauri/Cargo.toml",
+    "build:macos:x64": "tauri build --target x86_64-apple-darwin --bundles app,dmg"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.9.0",
+    "@tauri-apps/plugin-clipboard-manager": "^2.3.0",
+    "@tauri-apps/plugin-dialog": "^2.4.0",
+    "@tauri-apps/plugin-opener": "^2.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  },
+  "license": "GPL-3.0-or-later",
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0"
+  }
+}
